@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Revelación de Sexo 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --blush: #f5d9c8;
+    --rose: #d4847a;
+    --gold: #c9a96e;
+    --deep: #2c1810;
+    --soft: #8a6b5e;
+    --sky: #a8c5da;
+    --lilac: #c5aad4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 30% 20%, #f7e8d8 0%, var(--cream) 60%),
+                radial-gradient(ellipse at 80% 80%, #e8d5f0 0%, transparent 50%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--gold) 1px, transparent 1px),
+      radial-gradient(circle, var(--rose) 1px, transparent 1px);
+    background-size: 60px 60px, 90px 90px;
+    background-position: 0 0, 30px 30px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .ribbon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .ultrasound-frame {
+    width: clamp(180px, 50vw, 280px);
+    height: clamp(180px, 50vw, 280px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4cdc7, #b0a8a2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(44,24,16,0.15), inset 0 0 0 6px var(--cream), inset 0 0 0 9px var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .ultrasound-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.85;
+    filter: grayscale(30%) sepia(15%);
+  }
+
+  .ultrasound-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #fff;
+  }
+
+  .ultrasound-placeholder .icon { font-size: 3.5rem; }
+  .ultrasound-placeholder span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    letter-spacing: 0.2em;
+    color: var(--soft);
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.7rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 1.1s;
+  }
+
+  .date-pill span { color: var(--gold); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--soft);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.5s;
+  }
+
+  .scroll-dot {
+    width: 6px; height: 20px;
+    border: 1.5px solid var(--soft);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 50%;
+    transform: translateX(-50%);
+    width: 3px; height: 5px;
+    background: var(--soft);
+    border-radius: 10px;
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 3rem);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .divider {
+    width: 60px;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem 0;
+  }
+
+  p.body {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    line-height: 1.8;
+    color: var(--soft);
+    margin-bottom: 1rem;
+  }
+
+  /* ── DETAILS GRID ── */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+
+  .detail-card {
+    background: #fff;
+    border: 1px solid #ede8e0;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .detail-card .icon { font-size: 1.4rem; }
+  .detail-card .label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .detail-card .value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--deep); }
+
+  /* ── MAP ── */
+  .map-wrapper {
+    width: 100%;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid #ede8e0;
+    margin: 1.5rem 0;
+    background: #e8e0d4;
+    position: relative;
+  }
+
+  .map-wrapper iframe {
+    width: 100%;
+    height: 240px;
+    border: none;
+    display: block;
+  }
+
+  .map-caption {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-top: 1px solid #ede8e0;
+  }
+
+  .map-address { font-size: 0.82rem; color: var(--soft); }
+
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-maps:hover { background: var(--rose); }
+
+  /* ── RSVP ── */
+  .rsvp-card {
+    background: var(--deep);
+    color: var(--cream);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .rsvp-card .section-label { color: var(--gold); }
+  .rsvp-card .section-title em { color: var(--blush); }
+  .rsvp-card p.body { color: rgba(253,248,240,0.6); }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 1.2rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+
+  .btn-wa svg { width: 22px; height: 22px; fill: #fff; }
+
+  /* ── WISHLIST ── */
+  .amazon-card {
+    background: linear-gradient(135deg, #fff8f0, #fff);
+    border: 2px solid var(--gold);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .amazon-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+
+  .amazon-logo span { color: var(--gold); }
+
+  .btn-amazon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #FF9900;
+    color: #fff;
+    padding: 0.9rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,153,0,0.3);
+  }
+
+  .btn-amazon:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,153,0,0.5); }
+
+  /* ── REVEAL COUNTDOWN ── */
+  .reveal-section {
+    background: linear-gradient(160deg, #fce8e8 0%, #e8e8fc 100%);
+    border-radius: 2rem;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reveal-section::before {
+    content: '🍼';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.07;
+    top: -20px;
+    right: -20px;
+  }
+
+  #countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .time-block {
+    background: #fff;
+    border-radius: 0.8rem;
+    padding: 0.8rem 1rem;
+    min-width: 60px;
+    box-shadow: 0 2px 12px rgba(44,24,16,0.1);
+  }
+
+  .time-block .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    display: block;
+    line-height: 1;
+    color: var(--deep);
+  }
+
+  .time-block .lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--soft);
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  /* ── REVEAL RESULT ── */
+  .reveal-result {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    animation: bounceIn 0.8s ease;
+  }
+
+  .reveal-result.show { display: flex; }
+
+  .gender-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .gender-badge.nino { color: #4a90c4; }
+  .gender-badge.nina { color: #c4607a; }
+
+  .confetti-row { font-size: 2rem; letter-spacing: 0.3rem; }
+
+  /* ── VIRTUAL ATTENDANCE ── */
+  .virtual-card {
+    background: var(--blush);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .virtual-card .section-title { font-size: 1.5rem; }
+
+  .btn-wa-virtual {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #fff;
+    color: var(--deep);
+    border: 1.5px solid #25D366;
+    padding: 0.8rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: background 0.2s;
+  }
+
+  .btn-wa-virtual:hover { background: #25D366; color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--soft);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  footer strong { color: var(--gold); font-weight: 400; }
+
+  .hearts { font-size: 1rem; display: block; margin-bottom: 0.5rem; }
+
+  /* ── SEPARATORS ── */
+  .wave-sep {
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    color: var(--gold);
+    opacity: 0.4;
+    padding: 0.5rem 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%   { transform: translateX(-50%) translateY(0); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(10px); opacity: 0; }
+  }
+
+  @keyframes bounceIn {
+    0%   { opacity: 0; transform: scale(0.5); }
+    60%  { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  HERO — Ultrasonido + Título              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="ribbon">Una nueva vida está llegando</div>
+
+  <!-- Reemplaza el src de la imagen con la foto real del ultrasonido -->
+  <div class="ultrasound-frame" title="Foto del ultrasonido">
+    <div class="ultrasound-placeholder">
+      <span class="icon">🫀</span>
+      <span>Ultrasonido</span>
+    </div>
+    <!-- Descomenta y pon la ruta real:
+    <img src="ultrasonido.jpg" alt="Ultrasonido del bebé"/>
+    -->
+  </div>
+
+  <h1 class="hero-title">¿<em>Niño</em> o<br><em>niña</em>?</h1>
+  <p class="hero-subtitle">Revelación de sexo · Familia & Amigos</p>
+
+  <div class="date-pill">
+    📅 <span>Sábado 28 de Junio, 2025</span> &nbsp;·&nbsp; <span>4:00 PM</span>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    Ver invitación
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  INVITACIÓN — Mensaje                     -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="section-label">Con mucho amor</div>
+  <h2 class="section-title">¡Están <em>invitados</em>!</h2>
+  <div class="divider"></div>
+  <p class="body">
+    Querida familia y amigos: con mucha emoción les contamos que muy pronto vamos a
+    conocer si nuestro bebé es niño o niña. 💛
+  </p>
+  <p class="body">
+    Queremos compartir este momento tan especial junto a las personas que más queremos.
+    ¡Acompáñennos a descubrirlo juntos!
+  </p>
+
+  <div class="details-grid">
+    <div class="detail-card">
+      <span class="icon">📅</span>
+      <span class="label">Fecha</span>
+      <span class="value">28 de Junio<br>2025</span>
+    </div>
+    <div class="detail-card">
+      <span class="icon">🕓</span>
+      <span class="label">Hora</span>
+      <span class="value">4:00 PM</span>
+    </div>
+    <div class="detail-card">
+      <span class="icon">📍</span>
+      <span class="label">Lugar</span>
+      <span class="value">Jardín Las Margaritas</span>
+    </div>
+    <div class="detail-card">
+      <span class="icon">👔</span>
+      <span class="label">Vestimenta</span>
+      <span class="value">Casual elegante</span>
+    </div>
+  </div>
+</section>
+
+<div class="wave-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  MAPA                                     -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="section-label">Cómo llegar</div>
+  <h2 class="section-title"><em>Ubicación</em> del evento</h2>
+  <div class="divider"></div>
+
+  <div class="map-wrapper">
+    <!-- Reemplaza el src con el embed de Google Maps del lugar real -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.1!2d-99.133!3d19.432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzU1LjIiTiA5OcKwMDcnNTkuMiJX!5e0!3m2!1ses!2smx!4v1600000000000"
+      allowfullscreen loading="lazy">
+    </iframe>
+    <div class="map-caption">
+      <span class="map-address">📍 Jardín Las Margaritas, CDMX</span>
+      <!-- Cambia el href por el link real de Google Maps -->
+      <a href="https://maps.google.com" target="_blank" class="btn-maps">
+        🗺️ Abrir Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="wave-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  RSVP — WhatsApp                          -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="rsvp-card">
+    <div class="section-label">Confirmación de asistencia</div>
+    <h2 class="section-title">¿Vas a <em>ir</em>?</h2>
+    <p class="body">
+      Confírmanos tu asistencia por WhatsApp antes del <strong>21 de Junio</strong>.
+      ¡No queremos que te lo pierdas! 🎊
+    </p>
+    <!-- Cambia el número: 521XXXXXXXXXX (código MX = 521) y el texto del mensaje -->
+    <a
+      href="https://wa.me/521XXXXXXXXXX?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20la%20revelación%20de%20sexo%20del%20bebé%20💛%20%5BTu%20nombre%5D%20-%20%5BNúmero%20de%20personas%5D"
+      target="_blank"
+      class="btn-wa">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L.057 23.882l6.223-1.632A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.793 9.793 0 0 1-5.001-1.373l-.359-.213-3.697.969.986-3.595-.234-.369A9.788 9.788 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+      </svg>
+      Confirmar asistencia
+    </a>
+  </div>
+</section>
+
+<div class="wave-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  AMAZON WISHLIST                          -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="section-label">Mesa de regalos</div>
+  <h2 class="section-title">Dale un <em>regalo</em> al bebé</h2>
+  <div class="divider"></div>
+  <p class="body">
+    Si quieres hacerle un regalo al bebé, armamos una lista en Amazon con lo que
+    más necesitamos. ¡Cualquier detalle es bienvenido con mucho amor! 🎁
+  </p>
+
+  <div class="amazon-card">
+    <div class="amazon-logo">mesa de regalos<br><span>♦ Amazon ♦</span></div>
+    <p style="font-size:0.82rem; color:var(--soft); line-height:1.6;">
+      Encuentra lo que papás han elegido para el bebé. Puedes comprar desde donde estés.
+    </p>
+    <!-- Reemplaza el href por el link real de la lista de Amazon -->
+    <a href="https://www.amazon.com.mx/baby-reg/homepage" target="_blank" class="btn-amazon">
+      🛒 Ver lista de regalos
+    </a>
+  </div>
+</section>
+
+<div class="wave-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  NO PUEDES IR → Revelación Virtual        -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="section-label">¿No puedes ir?</div>
+  <h2 class="section-title">Vívelo desde <em>lejos</em></h2>
+  <div class="divider"></div>
+  <p class="body">
+    Sabemos que no todos podrán estar presentes, pero eso no significa que se pierdan
+    el momento. Aquí te dejamos el conteo regresivo para que a la misma hora que nosotros
+    ¡lo descubras junto a nosotros! 🌎
+  </p>
+
+  <!-- Countdown + Reveal -->
+  <div class="reveal-section">
+    <div class="section-label" style="color:var(--rose)">Faltan…</div>
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:0.5rem;">
+      para la <em>gran revelación</em>
+    </h3>
+
+    <div id="countdown-timer">
+      <div class="time-block"><span class="num" id="cd-days">--</span><span class="lbl">días</span></div>
+      <div class="time-block"><span class="num" id="cd-hours">--</span><span class="lbl">horas</span></div>
+      <div class="time-block"><span class="num" id="cd-mins">--</span><span class="lbl">min</span></div>
+      <div class="time-block"><span class="num" id="cd-secs">--</span><span class="lbl">seg</span></div>
+    </div>
+
+    <!-- REVEAL RESULT — Cambia "nino" por "nina" (o al revés) y ajusta el texto -->
+    <div class="reveal-result" id="reveal-result">
+      <div class="confetti-row">🎉🎉🎉</div>
+      <div class="gender-badge nino" id="gender-text">¡Es niño!</div>
+      <p style="font-size:0.9rem; color:var(--soft); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem;">
+        ¡Bienvenido a la familia, pequeño príncipe! 💙
+      </p>
+      <div class="confetti-row">👶🍼💙</div>
+    </div>
+
+    <p style="font-size:0.75rem; color:var(--soft); margin-top:1rem;">
+      * La revelación se mostrará aquí automáticamente a las 4:00 PM del 28 de junio
+    </p>
+  </div>
+</section>
+
+<div class="wave-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  ENVIAR REGALO VIRTUAL                    -->
+<!-- ══════════════════════════════════════════ -->
+<section class="fade-in-up">
+  <div class="virtual-card">
+    <div class="section-label">Desde donde estés</div>
+    <h2 class="section-title" style="font-family:'Cormorant Garamond',serif;">
+      Manda tu <em>amor</em> y tu regalo 💛
+    </h2>
+    <p style="font-size:0.85rem; color:var(--deep); line-height:1.7; opacity:0.8;">
+      Si estás lejos y quieres hacerle llegar un regalo al bebé, puedes comprarlo
+      desde nuestra lista de Amazon o enviarnos un mensaje de cariño por WhatsApp.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+      <!-- Mismo link de Amazon -->
+      <a href="https://www.amazon.com.mx/baby-reg/homepage" target="_blank" class="btn-amazon" style="margin-top:0;">
+        🎁 Regalar desde Amazon
+      </a>
+      <!-- Mismo número de WhatsApp, mensaje diferente -->
+      <a
+        href="https://wa.me/521XXXXXXXXXX?text=¡Hola!%20No%20puedo%20ir%20pero%20les%20mando%20todo%20mi%20cariño%20para%20el%20bebé%20💛%20%5BTu%20nombre%5D"
+        target="_blank"
+        class="btn-wa-virtual">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L.057 23.882l6.223-1.632A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.793 9.793 0 0 1-5.001-1.373l-.359-.213-3.697.969.986-3.595-.234-.369A9.788 9.788 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+        </svg>
+        Enviar mensaje
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  FOOTER                                   -->
+<!-- ══════════════════════════════════════════ -->
+<footer>
+  <span class="hearts">💛 🍼 💛</span>
+  Con amor, <strong>Mamá & Papá</strong><br><br>
+  <span style="opacity:0.4; font-size:0.65rem;">
+    Hecho con ♥ · Pequeño Latido · Invitaciones digitales
+  </span>
+</footer>
+
+<script>
+  // ── Scroll animation ──────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+  // ── Countdown ────────────────────────────────
+  // CAMBIA ESTA FECHA/HORA al día real del evento
+  const TARGET = new Date('2025-06-28T16:00:00');
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = TARGET - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown-timer').style.display = 'none';
+      document.getElementById('reveal-result').classList.add('show');
+      return;
+    }
+
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
